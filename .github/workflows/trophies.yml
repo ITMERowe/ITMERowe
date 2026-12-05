@@ -19,22 +19,20 @@ jobs:
           repository: harshitt13/github-profile-trophy-games-edition
           ref: 45f50025ddb92137711fe25ef6c69e47675404e3
           path: trophy-src
-      - name: Debug query
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          awk '/queryUserAll = `/{f=1;next} f&&/^`;/{exit} f' trophy-src/src/Schemas/index.ts > q.graphql
-          gh api graphql -F username=ITMERowe -F query=@q.graphql 2>&1 | head -c 600 || true
-          rm q.graphql
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
       - name: Render the top 4 trophies in one row
         working-directory: trophy-src
         env:
-          GITHUB_TOKEN1: ${{ github.token }}
+          # The built-in token can't read your other repos, which the trophy query needs.
+          GITHUB_TOKEN1: ${{ secrets.TULKUN_READ_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
         run: |
+          if [ -z "$GITHUB_TOKEN1" ]; then
+            echo "::error::Add a read-only personal access token as the TULKUN_READ_TOKEN secret."
+            exit 1
+          fi
           deno eval '
             const { default: handler } = await import("./api/index.ts");
             const url = new URL("http://localhost/");
