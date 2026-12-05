@@ -1,4 +1,4 @@
-<a>
+<a href="#">
   <img align="right" width="460" src="https://raw.githubusercontent.com/ITMERowe/ITMERowe/output/tulkun/tulkun.gif" alt="Pixel-art tulkun whale drawn from my GitHub activity" />
 </a>
 
