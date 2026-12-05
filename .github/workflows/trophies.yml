@@ -29,7 +29,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Render the top 4 trophies in one row
+      - name: Render the top 4 trophies in one row, without AllSuperRank
         working-directory: trophy-src
         env:
           # The built-in token can't read your other repos, which the trophy query needs.
@@ -43,7 +43,7 @@ jobs:
           deno eval '
             const { default: handler } = await import("./api/index.ts");
             const url = new URL("http://localhost/");
-            url.search = new URLSearchParams({ username: Deno.env.get("PROFILE_USERNAME"), theme: "lol", column: "4", row: "1" });
+            url.search = new URLSearchParams({ username: Deno.env.get("PROFILE_USERNAME"), theme: "lol", title: "-AllSuperRank", column: "4", row: "1" });
             const res = await handler(new Request(url));
             const svg = await res.text();
             if (!res.ok || !/^\s*<svg\b/.test(svg)) throw new Error(`Trophy render failed (HTTP ${res.status})`);
