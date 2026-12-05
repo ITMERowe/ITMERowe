@@ -23,8 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api graphql -f query='{user(login:"ITMERowe"){organizations(first:1){totalCount} followers(first:1){totalCount} contributionsCollection{totalCommitContributions}}}' || true
-          gh api graphql -f query='{user(login:"ITMERowe"){createdAt}}' || true
+          awk '/queryUserAll = `/{f=1;next} f&&/^`;/{exit} f' trophy-src/src/Schemas/index.ts > q.graphql
+          gh api graphql -F username=ITMERowe -F query=@q.graphql 2>&1 | head -c 600 || true
+          rm q.graphql
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
