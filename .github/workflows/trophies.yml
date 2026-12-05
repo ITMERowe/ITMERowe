@@ -19,14 +19,6 @@ jobs:
           repository: harshitt13/github-profile-trophy-games-edition
           ref: 45f50025ddb92137711fe25ef6c69e47675404e3
           path: trophy-src
-      - name: Debug query
-        env:
-          GH_TOKEN: ${{ secrets.TULKUN_READ_TOKEN }}
-        run: |
-          awk '/queryUserAll = `/{f=1;next} f&&/^`;/{exit} f' trophy-src/src/Schemas/index.ts > q.graphql
-          gh api graphql -F username=ITMERowe -F query=@q.graphql > out.json 2>&1 || true
-          jq -c '.errors // "no errors"' out.json | head -c 800 || head -c 400 out.json
-          rm q.graphql out.json
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
