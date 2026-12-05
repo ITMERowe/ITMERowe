@@ -19,6 +19,12 @@ jobs:
           repository: harshitt13/github-profile-trophy-games-edition
           ref: 45f50025ddb92137711fe25ef6c69e47675404e3
           path: trophy-src
+      - name: Debug query
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{user(login:"ITMERowe"){organizations(first:1){totalCount} followers(first:1){totalCount} contributionsCollection{totalCommitContributions}}}' || true
+          gh api graphql -f query='{user(login:"ITMERowe"){createdAt}}' || true
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
