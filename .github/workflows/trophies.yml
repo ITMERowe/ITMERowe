@@ -19,6 +19,13 @@ jobs:
           repository: harshitt13/github-profile-trophy-games-edition
           ref: 45f50025ddb92137711fe25ef6c69e47675404e3
           path: trophy-src
+      # Fine-grained tokens are refused on each repo's stargazers list, so read the plain star count.
+      - name: Use stargazerCount
+        working-directory: trophy-src
+        run: |
+          perl -0pi -e 's/stargazers\s*\{\s*totalCount\s*\}/stargazerCount/g' src/Schemas/index.ts
+          perl -pi -e 's/node\.stargazers\.totalCount/node.stargazerCount/g' src/user_info.ts
+          ! grep -n "stargazers" src/Schemas/index.ts src/user_info.ts | grep -v "stargazers: Stargazers"
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
