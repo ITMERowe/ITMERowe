@@ -19,3 +19,4 @@ jobs:
           view: top      # side | dive | top | breach
           window: annual # annual (Jan 1 reset) | rolling (trailing 365 days)
           name: Rowe     # name in the battle menu (defaults to your login)
+          read-token: ${{ secrets.TULKUN_READ_TOKEN }} # optional: lets the repo count include private repos
