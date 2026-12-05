@@ -4,7 +4,7 @@
 
 ### Hi, I'm Rowe
 
-I build small, focused tools: browser mods, Claude Code plugins, Windows utilities and offline apps.
+I make things for my own needs that other people might need too, plus some work stuff.
 
 <img width="360" src="https://raw.githubusercontent.com/ITMERowe/ITMERowe/output/tulkun/languages.webp" alt="My top languages by repo count, stage and contributions" />
 
